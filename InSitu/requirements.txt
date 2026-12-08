@@ -1,0 +1,35 @@
+# Core
+streamlit>=1.32
+opencv-python>=4.8
+numpy>=1.24
+pillow>=10.0
+matplotlib>=3.7   # evaluation_report.py figures
+networkx>=3.0     # knowledge graphs (object_graph.py)
+scipy>=1.10       # analyze_user_study.py
+pandas>=2.0       # analyze_user_study.py
+
+# SegFormer
+transformers>=4.38
+
+# ADE20K download (train_segformer.py, inspect_labels.py, evaluate_on_ade20k_val.py)
+# Note: we deliberately do NOT use the `datasets` library for ADE20K — its HF hub
+# repos still ship a Python loading script, and current `datasets` versions refuse
+# to run any loading script at all. ade20k_data.py downloads the official archive
+# directly instead (same source mmsegmentation/gluon-cv use).
+requests>=2.31
+# Install CPU-only torch (much smaller download, no CUDA needed):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+torchvision>=0.16
+
+# Optional — nicer before/after slider (falls back to side-by-side if absent)
+streamlit-image-comparison>=0.0.4
+
+# Optional — SAM boundary refinement (off by default in the app)
+# pip install git+https://github.com/ChaoningZhang/MobileSAM.git
+
+# Optional — true diffusion concept art, GPU/Colab only, NOT for CPU laptops
+# pip install diffusers accelerate
+
+# System dependency (not pip-installable): ffmpeg, for re-attaching video audio.
+# Windows: choco install ffmpeg | macOS: brew install ffmpeg | Ubuntu: apt install ffmpeg
